@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Universal Remote</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 20px auto;
+            background-color: #222;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .remote-button {
+            background: #333;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            min-width: 50px;
+            font-weight: bold;
+        }
+        .control-panel, .numeric-keypad, .color-buttons, .app-buttons {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .color-button {
+            width: 30px;
+            height: 30px;
+            margin: 0 5px;
+            border-radius: 3px;
+            border: none;
+            cursor: pointer;
+        }
+        .red { background-color: #f44336; }
+        .green { background-color: #4CAF50; }
+        .yellow { background-color: #FFEB3B; }
+        .blue { background-color: #2196F3; color: black; }
+    </style>
+</head>
+<body>
+    <h1>Universal Remote Control</h1>
+    
+    <div class="control-panel">
+        <button class="remote-button" onclick="controlTV('power')">Power</button>
+        <button class="remote-button" onclick="controlTV('mute')">Mute</button>
+        <button class="remote-button" onclick="controlSTB('power')">STB Power</button>
+    </div>
+
+    <div class="volume-channel">
+        <button class="remote-button" onclick="controlTV('volumeUp')">Vol +</button>
+        <button class="remote-button" onclick="controlTV('volumeDown')">Vol -</button>
+        <button class="remote-button" onclick="controlTV('chUp')">CH +</button>
+        <button class="remote-button" onclick="controlTV('chDown')">CH -</button>
+    </div>
+
+    <div class="numeric-keypad">
+        <button class="remote-button" onclick="pressKey(1)">1</button>
+        <button class="remote-button" onclick="pressKey(2)">2</button>
+        <button class="remote-button" onclick="pressKey(3)">3</button>
+        <button class="remote-button" onclick="pressKey(4)">4</button>
+        <button class="remote-button" onclick="pressKey(5)">5</button>
+        <button class="remote-button" onclick="pressKey(6)">6</button>
+        <button class="remote-button" onclick="pressKey(7)">7</button>
+        <button class="remote-button" onclick="pressKey(8)">8</button>
+        <button class="remote-button" onclick="pressKey(9)">9</button>
+        <button class="remote-button" onclick="pressKey(0)">0</button>
+    </div>
+
+    <div class="color-buttons">
+        <button class="color-button red" onclick="specialFunc('red')"></button>
+        <button class="color-button green" onclick="specialFunc('green')"></button>
+        <button class="color-button yellow" onclick="specialFunc('yellow')"></button>
+        <button class="color-button blue" onclick="specialFunc('blue')"></button>
+    </div>
+
+    <div class="app-buttons">
+        <button class="remote-button" onclick="launchApp('netflix')">Netflix</button>
+        <button class="remote-button" onclick="launchApp('youtube')">YouTube</button>
+        <button class="remote-button" onclick="launchApp('amazon')">Amazon</button>
+        <button class="remote-button" onclick="launchApp('hotstar')">Hotstar</button>
+        <button class="remote-button" onclick="launchApp('playstore')">Play Store</button>
+        <button class="remote-button" onclick="launchApp('mcast')">Mcast</button>
+    </div>
+
+    <script>
+        function controlTV(action) {
+            alert("TV command: " + action);
+            // Implement TV control integration here
+        }
+        function controlSTB(action) {
+            alert("Set-top box command: " + action);
+            // Implement STB control integration here
+        }
+        function pressKey(number) {
+            alert("Pressed: " + number);
+            // Send number key to device
+        }
+        function specialFunc(color) {
+            alert("Special function: " + color);
+            // Handle special color button functions
+        }
+        function launchApp(app) {
+            alert("Launching app: " + app);
+            // Trigger app launch on set-top box or smart TV
+        }
+    </script>
+</body>
+</html>
